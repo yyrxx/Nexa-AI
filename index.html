@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Nexa AI — مساحة ذكية للمحادثة والإنتاجية.">
+  <title>Nexa AI — مساعدك الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">N</div><div><strong>Nexa<span>AI</span></strong><small>THINK BEYOND</small></div><button class="icon-btn mobile-close" id="closeSidebar">✕</button></div>
+    <button class="new-chat" id="newChat"><span>＋</span> محادثة جديدة</button>
+    <div class="side-label">مساحة العمل</div>
+    <button class="nav-item active" data-view="chat"><span>✧</span> المحادثة</button>
+    <button class="nav-item" data-view="keys"><span>⌘</span> إدارة المفاتيح</button>
+    <button class="nav-item" data-view="models"><span>◈</span> النماذج</button>
+    <div class="history-head"><span class="side-label">الأخيرة</span><button class="tiny-btn" id="clearHistory">مسح</button></div>
+    <div class="history-list" id="historyList"><p class="empty-history">محادثاتك الجديدة راح تظهر هنا.</p></div>
+    <div class="sidebar-bottom"><div class="profile"><div class="avatar">N</div><div class="profile-copy"><strong>مساحة شخصية</strong><small>واجهة تجريبية</small></div><span class="status-dot"></span></div><div class="sidebar-foot">Nexa AI <span>v1.0</span></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="icon-btn menu-toggle" id="openSidebar">☰</button><div class="page-title"><span class="eyebrow">WORKSPACE</span><strong id="topTitle">المحادثة</strong></div></div>
+      <div class="top-actions"><span class="connection"><i></i><span id="connectionText">واجهة تجريبية</span></span><button class="icon-btn" id="themeToggle" title="تبديل المظهر">☼</button><button class="lang-btn" id="langToggle">EN</button></div>
+    </header>
+
+    <section class="view active" id="chatView">
+      <div class="chat-layout">
+        <div class="welcome" id="welcome">
+          <div class="orb"><div class="orb-core">✧</div></div><span class="welcome-kicker">YOUR AI WORKSPACE</span>
+          <h1>أهلاً بيك، شنو <em>نفكر</em> اليوم؟</h1><p>اسأل، استكشف، اكتب، أو خلّينا نحل مشكلة سوه.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="اشرح لي مفهوم الذكاء الاصطناعي بطريقة بسيطة"><span>✧</span><b>اشرحلي موضوع</b><small>بأسلوب بسيط وواضح</small></button>
+            <button class="suggestion" data-prompt="ساعدني أكتب خطة لمشروع جديد"><span>⌁</span><b>خطط لمشروع</b><small>حوّل فكرتك إلى خطوات</small></button>
+            <button class="suggestion" data-prompt="اكتب لي كود HTML و CSS لصفحة احترافية"><span>⌘</span><b>اكتب كود</b><small>برمجة ومراجعة أكواد</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div class="composer-tools"><label class="model-select-label">النموذج</label><select id="modelSelect" class="model-select"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gemini-2.5-pro">Gemini 2.5 Pro</option><option value="gemini-2.0-flash">Gemini 2.0 Flash</option></select><span class="secure-note" id="apiStatus">✦ جاري فحص إعداد Gemini...</span></div>
+          <form class="composer" id="chatForm"><textarea id="promptInput" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك"></textarea><div class="composer-bottom"><span class="input-hint">Enter للإرسال · Shift + Enter لسطر جديد</span><button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال">↑</button></div></form>
+          <p class="disclaimer">هذه نسخة Front-end تجريبية؛ الردود والربط الفعلي يحتاجان Backend وGemini API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view content-view" id="keysView">
+      <div class="content-inner">
+        <div class="page-intro"><span class="welcome-kicker">CONFIGURATION</span><h1>إدارة مفاتيح <em>API</em></h1><p>واجهة لإضافة وتنظيم مفاتيح Gemini. الحفظ هنا تجريبي داخل المتصفح فقط.</p></div>
+        <div class="notice"><span>ⓘ</span><div><b>تنبيه أمني</b><p>لا تستخدم مفاتيح حقيقية بهذا النموذج؛ بيانات المتصفح ليست مكاناً آمناً للأسرار. الربط الآمن يحتاج Backend.</p></div></div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>مفاتيح Gemini</h2><p>أضف مفاتيحك التجريبية ورتّبها حسب الحاجة.</p></div><span class="count-pill" id="keyCount">0 مفاتيح</span></div>
+          <form id="keyForm" class="key-form"><label for="keyName">اسم المفتاح</label><input id="keyName" placeholder="مثلاً: المفتاح الرئيسي" maxlength="35" required><label for="keyValue">قيمة المفتاح التجريبي</label><div class="key-input-wrap"><input id="keyValue" placeholder="أدخل قيمة تجريبية فقط" required><button type="button" class="reveal-btn" id="toggleKey">إظهار</button></div><button class="primary-btn" type="submit">＋ إضافة المفتاح</button></form>
+          <div class="key-list" id="keyList"><div class="empty-state"><span>⌘</span><b>ماكو مفاتيح مضافة</b><p>المفاتيح اللي تضيفها راح تظهر هنا بشكل تجريبي.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view content-view" id="modelsView">
+      <div class="content-inner">
+        <div class="page-intro"><span class="welcome-kicker">AI MODELS</span><h1>مكتبة <em>النماذج</em></h1><p>اختار النموذج المناسب لطبيعة المهمة.</p></div>
+        <div class="model-grid">
+          <article class="model-card featured"><span class="model-icon">✦</span><span class="model-tag">متوازن وسريع</span><h2>Gemini 2.5 Flash</h2><p>مناسب للمحادثات اليومية والمهام السريعة.</p><button data-model="gemini-2.5-flash">اختيار النموذج</button></article>
+          <article class="model-card"><span class="model-icon">◈</span><span class="model-tag">مهام متقدمة</span><h2>Gemini 2.5 Pro</h2><p>للمهام التي تحتاج تحليلاً وتفكيراً أعمق.</p><button data-model="gemini-2.5-pro">اختيار النموذج</button></article>
+          <article class="model-card"><span class="model-icon">⌁</span><span class="model-tag">خفيف</span><h2>Gemini 2.0 Flash</h2><p>خيار خفيف للاستجابات السريعة.</p><button data-model="gemini-2.0-flash">اختيار النموذج</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body></html>
