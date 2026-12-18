@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.settings.title">Settings — Unknown</title>
+  <meta name="description" content="Choose your language, theme, and notification preferences on Unknown." data-i18n-content="meta.settings.description">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/boot.js"></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/settings.js" defer></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body data-page="settings" class="page-settings">
+
+  <div class="site-shell">
+    <div class="bg-scene" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="beam"></div>
+    </div>
+
+    <a class="skip-link" href="#main" data-i18n="nav.skip_to_content">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" data-i18n-aria-label="aria.logo">
+          <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-copy">
+            <span class="brand-name" data-i18n="brand.name">Unknown</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" data-i18n-aria-label="nav.menu">
+          <a href="/" data-i18n="nav.home">Home</a>
+          <a href="/chat" data-i18n="nav.chat">Chat</a>
+          <a href="/settings" aria-current="page" data-i18n="nav.settings">Settings</a>
+          <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switcher" data-lang-switcher>
+            <button class="lang-trigger" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="aria.language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+              <span data-current-lang>English</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="lang-menu" role="menu">
+              <button class="lang-option" type="button" role="menuitemradio" data-lang-option="en" data-set-lang="en">
+                <span class="flag" aria-hidden="true">🇬🇧</span><span>English</span>
+                <span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              </button>
+              <button class="lang-option" type="button" role="menuitemradio" data-lang-option="ar" data-set-lang="ar">
+                <span class="flag" aria-hidden="true">🇮🇶</span><span>العربية</span>
+                <span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost btn-icon menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileNav" data-i18n-aria-label="aria.open_menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" data-i18n-aria-label="nav.menu">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/chat" data-i18n="nav.chat">Chat</a>
+        <a href="/settings" aria-current="page" data-i18n="nav.settings">Settings</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <section class="settings-hero">
+          <span class="eyebrow" data-i18n="nav.settings">Settings</span>
+          <h1 data-i18n="settings.title">Make it yours</h1>
+          <p data-i18n="settings.subtitle">Choose your language, theme, and notification preferences. Everything is stored on your device only.</p>
+        </section>
+
+        <div class="settings-grid">
+          <!-- Language -->
+          <section class="setting-card setting-card-wide glass" aria-labelledby="langTitle">
+            <div class="setting-head">
+              <span class="setting-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+              </span>
+              <div>
+                <h2 id="langTitle" data-i18n="settings.language_title">Language</h2>
+                <p data-i18n="settings.language_desc">The interface switches direction instantly. Arabic uses a full right-to-left layout.</p>
+              </div>
+            </div>
+
+            <div class="setting-lang-grid" role="group" aria-labelledby="langTitle">
+              <button class="lang-card" type="button" data-settings-lang="en" aria-pressed="false">
+                <span class="lang-flag" aria-hidden="true">🇬🇧</span>
+                <span class="lang-info">
+                  <strong>English</strong>
+                  <small data-i18n="lang.english_native">Continue in English</small>
+                </span>
+                <span class="selected-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+
+              <button class="lang-card" type="button" data-settings-lang="ar" aria-pressed="false">
+                <span class="lang-flag" aria-hidden="true">🇮🇶</span>
+                <span class="lang-info">
+                  <strong>العربية</strong>
+                  <small data-i18n="lang.arabic_native">المتابعة بالعربية</small>
+                </span>
+                <span class="selected-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Theme -->
+          <section class="setting-card glass" aria-labelledby="themeTitle">
+            <div class="setting-head">
+              <span class="setting-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9c0-.6-.1-1.2-.2-1.8A7 7 0 0 1 12 3Z"/></svg>
+              </span>
+              <div>
+                <h2 id="themeTitle" data-i18n="settings.theme_title">Appearance</h2>
+                <p data-i18n="settings.theme_desc">Pick the background mood that feels best for late-night conversations.</p>
+              </div>
+            </div>
+
+            <div class="theme-options" role="group" aria-labelledby="themeTitle">
+              <button class="theme-option" type="button" data-theme-value="obsidian" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <strong data-i18n="settings.theme_obsidian">Obsidian</strong>
+                <small data-i18n="settings.theme_obsidian_desc">Deep black with violet light</small>
+              </button>
+              <button class="theme-option" type="button" data-theme-value="midnight" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <strong data-i18n="settings.theme_midnight">Midnight</strong>
+                <small data-i18n="settings.theme_midnight_desc">Cold navy with electric blue</small>
+              </button>
+              <button class="theme-option" type="button" data-theme-value="violet" aria-pressed="false">
+                <span class="theme-swatch" aria-hidden="true"></span>
+                <strong data-i18n="settings.theme_violet">Violet</strong>
+                <small data-i18n="settings.theme_violet_desc">Soft plum with warm glow</small>
+              </button>
+            </div>
+          </section>
+
+          <!-- Notifications & sound -->
+          <section class="setting-card glass" aria-labelledby="notifTitle">
+            <div class="setting-head">
+              <span class="setting-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              </span>
+              <div>
+                <h2 id="notifTitle" data-i18n="settings.notifications_title">Notifications &amp; sound</h2>
+                <p data-i18n="settings.notifications_desc">Gentle cues for new messages while you are in another tab.</p>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-row-copy">
+                <strong data-i18n="settings.sound">Message sound</strong>
+                <span data-i18n="settings.sound_desc">Play a soft tone when a new message arrives.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="soundToggle" data-i18n-aria-label="aria.sound">
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-row-copy">
+                <strong data-i18n="settings.desktop">Desktop notifications</strong>
+                <span id="desktopStatus" data-i18n="settings.desktop_desc">Show a browser notification when the tab is in the background.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="notifToggle" data-i18n-aria-label="aria.notifications">
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Privacy -->
+          <section class="setting-card setting-card-wide glass" aria-labelledby="privacyTitle">
+            <div class="setting-head">
+              <span class="setting-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <h2 id="privacyTitle" data-i18n="settings.privacy_title">Privacy</h2>
+                <p data-i18n="settings.privacy_desc">What Unknown keeps — and what it never asks for.</p>
+              </div>
+            </div>
+
+            <div class="privacy-callout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div>
+                <p data-i18n="settings.privacy_bullet1">No account, no name, and no email address are required.</p>
+                <p data-i18n="settings.privacy_bullet2">Messages are relayed in real time and are not stored in a database.</p>
+                <p data-i18n="settings.privacy_bullet3">Your language, theme, sound, and notification choices stay on this device.</p>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <a class="btn btn-secondary btn-sm" href="/privacy" data-i18n="settings.privacy_link">Read the privacy policy</a>
+            </div>
+          </section>
+
+          <!-- Reset -->
+          <section class="setting-card setting-card-wide glass" aria-labelledby="resetTitle">
+            <div class="setting-head">
+              <span class="setting-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </span>
+              <div>
+                <h2 id="resetTitle" data-i18n="settings.reset_title">Reset preferences</h2>
+                <p data-i18n="settings.reset_desc">Clear your saved language, theme, sound, and notification choices on this device.</p>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-danger-ghost btn-sm" type="button" id="resetBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                <span data-i18n="settings.reset_button">Reset preferences</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" data-i18n-aria-label="aria.logo">
+              <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="42" height="42">
+              <span class="brand-copy">
+                <span class="brand-name" data-i18n="brand.name">Unknown</span>
+                <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>
+              </span>
+            </a>
+            <p data-i18n="footer.tagline">Random conversations without an account. Built for privacy and speed.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.product">Product</h3>
+            <a href="/" data-i18n="footer.home">Home</a>
+            <a href="/chat" data-i18n="footer.chat">Chat</a>
+            <a href="/settings" data-i18n="footer.settings">Settings</a>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.legal">Legal</h3>
+            <a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="/privacy#safety" data-i18n="footer.safety">Safety</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.rights">All rights reserved.</span>
+          <span data-i18n="footer.note">Hosting infrastructure may process technical data such as IP addresses to run and protect the service.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Reset confirmation modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-icon danger" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </span>
+        <div>
+          <h2 class="modal-title" id="resetModalTitle" data-i18n="settings.reset_confirm_title">Reset all preferences?</h2>
+          <p class="modal-desc" data-i18n="settings.reset_confirm_desc">Your language, theme, sound, and notification settings will return to their defaults. You can change them again at any time.</p>
+        </div>
+        <button class="modal-close" type="button" data-modal-close data-i18n-aria-label="aria.close_modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" data-modal-close data-i18n="common.cancel">Cancel</button>
+        <button class="btn btn-danger" type="button" id="confirmResetBtn" data-i18n="settings.reset_confirm_button">Reset preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

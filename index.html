@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.home.title">Unknown — Talk to a Stranger</title>
+  <meta name="description" content="Meet someone new in seconds. A free, anonymous chat that connects you with random strangers worldwide — no account, no history, no strings." data-i18n-content="meta.home.description">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unknown — Talk to a Stranger" data-i18n-content="meta.home.title">
+  <meta property="og:description" content="Meet someone new in seconds. Anonymous, real-time chat with strangers worldwide." data-i18n-content="meta.home.description">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/boot.js"></script>
+  <script src="/js/backend-config.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/app.js" defer></script>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body data-page="home">
+
+  <!-- ============================ Language gate ============================ -->
+  <div class="language-gate" id="languageGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card glass">
+      <div class="gate-brand">
+        <span class="brand">
+          <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="48" height="48">
+          <span class="brand-copy">
+            <span class="brand-name" data-i18n="brand.name">Unknown</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>
+          </span>
+        </span>
+      </div>
+
+      <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="lang.eyebrow">Welcome</span></span>
+      <h1 id="gateTitle" data-i18n="lang.choose_title">Choose your language</h1>
+      <p data-i18n="lang.choose_subtitle">Pick the language you want to use. You can change it at any time from the settings.</p>
+
+      <div class="lang-options">
+        <button class="lang-card" type="button" data-gate-lang="en">
+          <span class="lang-flag" aria-hidden="true">🇬🇧</span>
+          <span class="lang-info">
+            <strong>English</strong>
+            <small data-i18n="lang.english_native">Continue in English</small>
+          </span>
+          <span class="lang-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+          <span class="selected-check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+        </button>
+
+        <button class="lang-card" type="button" data-gate-lang="ar">
+          <span class="lang-flag" aria-hidden="true">🇮🇶</span>
+          <span class="lang-info">
+            <strong>العربية</strong>
+            <small data-i18n="lang.arabic_native">المتابعة بالعربية</small>
+          </span>
+          <span class="lang-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+          <span class="selected-check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="gate-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span data-i18n="lang.note">No account, no e-mail, no name. Just a conversation.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================================ Shell ================================ -->
+  <div class="site-shell">
+    <div class="bg-scene" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="beam"></div>
+    </div>
+
+    <a class="skip-link" href="#main" data-i18n="nav.skip_to_content">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" data-i18n-aria-label="aria.logo">
+          <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="42" height="42">
+          <span class="brand-copy">
+            <span class="brand-name" data-i18n="brand.name">Unknown</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" data-i18n-aria-label="nav.menu">
+          <a href="/" aria-current="page" data-i18n="nav.home">Home</a>
+          <a href="/chat" data-i18n="nav.chat">Chat</a>
+          <a href="/settings" data-i18n="nav.settings">Settings</a>
+          <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switcher" data-lang-switcher>
+            <button class="lang-trigger" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="aria.language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+              <span data-current-lang>English</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="lang-menu" role="menu">
+              <button class="lang-option" type="button" role="menuitemradio" data-lang-option="en" data-set-lang="en">
+                <span class="flag" aria-hidden="true">🇬🇧</span><span>English</span>
+                <span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              </button>
+              <button class="lang-option" type="button" role="menuitemradio" data-lang-option="ar" data-set-lang="ar">
+                <span class="flag" aria-hidden="true">🇮🇶</span><span>العربية</span>
+                <span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <a class="btn btn-primary btn-sm" href="/chat" data-i18n="nav.start">Start Chatting</a>
+
+          <button class="btn btn-ghost btn-icon menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileNav" data-i18n-aria-label="aria.open_menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" data-i18n-aria-label="nav.menu">
+        <a href="/" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="/chat" data-i18n="nav.chat">Chat</a>
+        <a href="/settings" data-i18n="nav.settings">Settings</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy</a>
+        <a class="btn btn-primary btn-block" href="/chat" data-i18n="nav.start">Start Chatting</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ================================ Hero ================================ -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow reveal"><span class="eyebrow-dot"></span><span data-i18n="home.eyebrow">Anonymous chat, reimagined</span></span>
+            <h1 class="hero-title reveal">
+              <span data-i18n="home.titleA">Meet Someone</span><br>
+              <span class="gradient-text" data-i18n="home.titleB">New.</span>
+            </h1>
+            <p class="hero-desc reveal" data-i18n="home.description">One click connects you with a random person somewhere in the world. No account, no profile, no history — just a real conversation that starts now and ends when you decide.</p>
+
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary btn-lg" href="/chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
+                <span data-i18n="home.start">Start Chatting</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#how">
+                <span data-i18n="home.how_it_works">How it works</span>
+              </a>
+            </div>
+
+            <div class="hero-trust reveal">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="home.trust_no_account">No account needed</span>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="home.trust_no_history">Messages are never saved</span>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="home.trust_free">Free, forever</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-glow" aria-hidden="true"></div>
+
+            <div class="chat-preview-wrap">
+              <div class="chat-preview glass">
+                <div class="preview-head">
+                  <span class="preview-avatar" aria-hidden="true">#</span>
+                  <div>
+                    <div class="preview-name" data-i18n="home.hero_name">Stranger #4821</div>
+                    <div class="preview-status"><i aria-hidden="true"></i><span data-i18n="common.online">Online</span></div>
+                  </div>
+                </div>
+                <div class="preview-body">
+                  <div class="bubble bubble-in" data-i18n="home.hero_msg1">Hey! Where are you chatting from?</div>
+                  <div class="bubble bubble-out" data-i18n="home.hero_msg2">Somewhere between midnight and morning.</div>
+                  <div class="bubble bubble-in" data-i18n="home.hero_msg3">That's the best place to be.</div>
+                  <div class="preview-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+                <div class="preview-input">
+                  <span data-i18n="home.hero_input">Write a message…</span>
+                  <span class="preview-send" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card glass float-card-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>
+              <span data-i18n="home.float_no_history">No history kept</span>
+            </div>
+            <div class="float-card glass float-card-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-13h-8l1-7Z"/></svg>
+              <span data-i18n="home.float_realtime">Real-time matching</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ Stats ================================ -->
+      <section class="stats-strip" aria-live="polite">
+        <div class="container stats-grid">
+          <div class="stat-card glass">
+            <strong data-stat="online">0</strong>
+            <span data-i18n="home.stat_online">People online</span>
+          </div>
+          <div class="stat-card glass">
+            <strong data-stat="active_conversations">0</strong>
+            <span data-i18n="home.stat_chatting">Active conversations</span>
+          </div>
+          <div class="stat-card glass">
+            <strong data-stat="waiting">0</strong>
+            <span data-i18n="home.stat_waiting">Waiting right now</span>
+          </div>
+          <div class="stat-card glass">
+            <strong data-stat="accounts">0</strong>
+            <span data-i18n="home.stat_accounts">Accounts required</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Features ============================== -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="home.features_eyebrow">Why Unknown</span></span>
+            <h2 data-i18n="home.features_title">Built for conversations, not profiles</h2>
+            <p data-i18n="home.features_desc">Everything you need to talk to someone new, and nothing that gets in the way.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card glass reveal">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-13h-8l1-7Z"/></svg>
+              </div>
+              <h3 data-i18n="home.feature1_title">Instant matching</h3>
+              <p data-i18n="home.feature1_desc">Our queue pairs you with a real person in under a second, wherever they are in the world.</p>
+            </article>
+
+            <article class="feature-card glass reveal">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <h3 data-i18n="home.feature2_title">Nothing is stored</h3>
+              <p data-i18n="home.feature2_desc">Messages live in memory only. When a conversation ends, it is gone — no logs, no archive.</p>
+            </article>
+
+            <article class="feature-card glass reveal">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.4 8 9 4.6-.6 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="home.feature3_title">Stay in control</h3>
+              <p data-i18n="home.feature3_desc">Skip, leave or report at any moment. Blocking someone means you will never be matched again.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================= How it works ============================= -->
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="home.how_eyebrow">Simple by design</span></span>
+            <h2 data-i18n="home.how_title">Three steps to a new conversation</h2>
+            <p data-i18n="home.how_desc">No sign-up forms, no e-mail confirmation, no profile to fill in.</p>
+          </div>
+
+          <div class="how-grid">
+            <article class="how-card glass reveal">
+              <span class="step-number">1</span>
+              <h3 data-i18n="home.step1_title">Open the chat</h3>
+              <p data-i18n="home.step1_desc">Press Start Chatting. You are given a random number instead of a name.</p>
+            </article>
+            <article class="how-card glass reveal">
+              <span class="step-number">2</span>
+              <h3 data-i18n="home.step2_title">Get matched</h3>
+              <p data-i18n="home.step2_desc">We connect you with another person who is waiting right now.</p>
+            </article>
+            <article class="how-card glass reveal">
+              <span class="step-number">3</span>
+              <h3 data-i18n="home.step3_title">Talk freely</h3>
+              <p data-i18n="home.step3_desc">Chat in real time. Skip to someone new whenever the conversation ends.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== Safety =============================== -->
+      <section class="section" id="safety">
+        <div class="container safety-grid">
+          <div class="safety-copy reveal">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="home.safety_eyebrow">Privacy &amp; safety</span></span>
+            <h2 data-i18n="home.safety_title">Anonymous, not careless</h2>
+            <p data-i18n="home.safety_desc">We keep the minimum amount of data needed to run the service, and we are honest about what that means.</p>
+
+            <div class="safety-list">
+              <div class="safety-item">
+                <span class="safety-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="home.safety_item1_title">No personal details required</strong>
+                  <span data-i18n="home.safety_item1_desc">No name, e-mail, phone number or social account — ever.</span>
+                </div>
+              </div>
+              <div class="safety-item">
+                <span class="safety-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="home.safety_item2_title">Messages are never written to disk</strong>
+                  <span data-i18n="home.safety_item2_desc">Conversations exist only while you are in the room.</span>
+                </div>
+              </div>
+              <div class="safety-item">
+                <span class="safety-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="home.safety_item3_title">Report and block in one tap</strong>
+                  <span data-i18n="home.safety_item3_desc">Moderation records store only irreversible hashes, never identities.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-panel glass reveal">
+            <div class="safety-panel-head">
+              <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="44" height="44">
+              <div>
+                <strong data-i18n="home.panel_title">What we store</strong>
+                <span data-i18n="home.panel_subtitle">A plain-language summary</span>
+              </div>
+            </div>
+            <div class="safety-panel-rows">
+              <div class="safety-panel-row">
+                <span data-i18n="home.panel_row1">Chat messages</span>
+                <span data-i18n="home.panel_row1_value">Never stored</span>
+              </div>
+              <div class="safety-panel-row">
+                <span data-i18n="home.panel_row2">Account details</span>
+                <span data-i18n="home.panel_row2_value">None collected</span>
+              </div>
+              <div class="safety-panel-row">
+                <span data-i18n="home.panel_row3">Reports &amp; blocks</span>
+                <span data-i18n="home.panel_row3_value">Hashed only</span>
+              </div>
+              <div class="safety-panel-row">
+                <span data-i18n="home.panel_row4">IP addresses</span>
+                <span data-i18n="home.panel_row4_value">Processed by hosting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================= CTA ================================= -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-card reveal">
+            <h2 data-i18n="home.cta_title">Someone is waiting to talk</h2>
+            <p data-i18n="home.cta_desc">It takes one click and zero commitments. Start a conversation, and leave whenever you want.</p>
+            <a class="btn btn-primary btn-lg" href="/chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 4 11.5a8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>
+              <span data-i18n="home.cta_button">Start Chatting</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" data-i18n-aria-label="aria.logo">
+              <img class="brand-mark" src="/assets/logo-mark.svg" alt="" width="42" height="42">
+              <span class="brand-copy">
+                <span class="brand-name" data-i18n="brand.name">Unknown</span>
+                <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>
+              </span>
+            </a>
+            <p data-i18n="footer.tagline">A quiet corner of the internet where you can talk to someone new, anonymously.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.product">Product</h3>
+            <a href="/" data-i18n="footer.home">Home</a>
+            <a href="/chat" data-i18n="footer.chat">Chat</a>
+            <a href="/settings" data-i18n="footer.settings">Settings</a>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footer.legal">Trust</h3>
+            <a href="/privacy" data-i18n="footer.privacy">Privacy policy</a>
+            <a href="/privacy#safety" data-i18n="footer.safety">Safety &amp; moderation</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.rights">© 2025 Unknown. All rights reserved.</span>
+          <span data-i18n="footer.note">Anonymous does not mean untraceable — see the privacy policy.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
