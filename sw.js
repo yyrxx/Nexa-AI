@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Unknown — Service Worker
    A small app-shell cache so the interface loads instantly and still opens
@@ -10,36 +11,38 @@ var VERSION = "unknown-v1";
 var SHELL_CACHE = VERSION + "-shell";
 var ASSET_CACHE = VERSION + "-assets";
 
+var BASE_PATH = "/Unknown-Chat-";
+
 /* Pages and static files that make up the interface shell. */
 var SHELL_FILES = [
-  "/",
-  "/chat",
-  "/settings",
-  "/privacy",
-  "/404.html",
-  "/manifest.json",
-  "/css/base.css",
-  "/css/components.css",
-  "/css/pages.css",
-  "/js/boot.js",
-  "/js/i18n.js",
-  "/js/app.js",
-  "/js/chat.js",
-  "/js/settings.js",
-  "/vendor/socket.io.min.js",
-  "/assets/logo-mark.svg",
-  "/assets/icon-192.png",
-  "/assets/icon-512.png",
-  "/assets/icon-maskable-512.png",
-  "/assets/fonts/manrope-latin.woff2",
-  "/assets/fonts/plex-arabic-400.woff2",
-  "/assets/fonts/plex-arabic-500.woff2",
-  "/assets/fonts/plex-arabic-600.woff2",
-  "/assets/fonts/plex-arabic-700.woff2",
-  "/assets/fonts/plex-latin-400.woff2",
-  "/assets/fonts/plex-latin-500.woff2",
-  "/assets/fonts/plex-latin-600.woff2",
-  "/assets/fonts/plex-latin-700.woff2"
+  BASE_PATH + "/",
+  BASE_PATH + "/chat.html",
+  BASE_PATH + "/settings.html",
+  BASE_PATH + "/privacy.html",
+  BASE_PATH + "/404.html",
+  BASE_PATH + "/manifest.json",
+  BASE_PATH + "/css/base.css",
+  BASE_PATH + "/css/components.css",
+  BASE_PATH + "/css/pages.css",
+  BASE_PATH + "/js/boot.js",
+  BASE_PATH + "/js/i18n.js",
+  BASE_PATH + "/js/app.js",
+  BASE_PATH + "/js/chat.js",
+  BASE_PATH + "/js/settings.js",
+  BASE_PATH + "/vendor/socket.io.min.js",
+  BASE_PATH + "/assets/logo-mark.svg",
+  BASE_PATH + "/assets/icon-192.png",
+  BASE_PATH + "/assets/icon-512.png",
+  BASE_PATH + "/assets/icon-maskable-512.png",
+  BASE_PATH + "/assets/fonts/manrope-latin.woff2",
+  BASE_PATH + "/assets/fonts/plex-arabic-400.woff2",
+  BASE_PATH + "/assets/fonts/plex-arabic-500.woff2",
+  BASE_PATH + "/assets/fonts/plex-arabic-600.woff2",
+  BASE_PATH + "/assets/fonts/plex-arabic-700.woff2",
+  BASE_PATH + "/assets/fonts/plex-latin-400.woff2",
+  BASE_PATH + "/assets/fonts/plex-latin-500.woff2",
+  BASE_PATH + "/assets/fonts/plex-latin-600.woff2",
+  BASE_PATH + "/assets/fonts/plex-latin-700.woff2"
 ];
 
 self.addEventListener("install", function (event) {
@@ -47,7 +50,6 @@ self.addEventListener("install", function (event) {
     caches
       .open(SHELL_CACHE)
       .then(function (cache) {
-        /* addAll fails as a unit if one file is missing, so add individually. */
         return Promise.all(
           SHELL_FILES.map(function (url) {
             return cache.add(new Request(url, { cache: "reload" })).catch(function () {
@@ -87,7 +89,7 @@ function isLiveRequest(url) {
   return (
     url.pathname.indexOf("/api/") === 0 ||
     url.pathname.indexOf("/socket.io") === 0 ||
-    url.pathname === "/sw.js"
+    url.pathname === BASE_PATH + "/sw.js"
   );
 }
 
@@ -110,7 +112,9 @@ function handleNavigation(request) {
     })
     .catch(function () {
       return caches.match(request).then(function (cached) {
-        return cached || caches.match("/") || caches.match("/404.html");
+        return cached ||
+          caches.match(BASE_PATH + "/") ||
+          caches.match(BASE_PATH + "/404.html");
       });
     });
 }
