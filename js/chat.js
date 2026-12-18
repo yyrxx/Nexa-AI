@@ -51,15 +51,6 @@
     el.input = $("messageInput");
     el.sendBtn = $("sendBtn");
     el.charCount = $("charCount");
-    el.attachImageBtn = $("attachImageBtn");
-    el.imageInput = $("imageInput");
-    el.imagePreview = $("imagePreview");
-    el.imagePreviewImg = $("imagePreviewImg");
-    el.imagePreviewName = $("imagePreviewName");
-    el.clearImageBtn = $("clearImageBtn");
-    el.stickerToggleBtn = $("stickerToggleBtn");
-    el.stickerPicker = $("stickerPicker");
-    el.composerFeatureNote = $("composerFeatureNote");
     el.queueText = $("queueText");
     el.infoStatus = $("infoStatus");
     el.infoMessages = $("infoMessages");
@@ -133,24 +124,216 @@
   }
 
   function appendMessage(data) {
+    data = data || {};
     var row = doc.createElement("div");
     row.className = "msg " + (data.self ? "self" : "stranger");
+    if (data.id) row.setAttribute("data-msg-id", data.id);
+    row.setAttribute("data-msg-type", data.type || "text");
 
     var bubble = doc.createElement("div");
     bubble.className = "msg-bubble";
-    bubble.textContent = data.text; // never innerHTML: messages are plain text
+    if (data.deleted) {
+      bubble.classList.add("msg-deleted");
+      bubble.textContent = mediaText().deleted;
+    } else if (data.type === "image" || data.type === "sticker") {
+      var image = doc.createElement("img");
+      image.className = data.type === "sticker" ? "msg-media msg-sticker" : "msg-media";
+      image.alt = data.type === "sticker" ? mediaText().sticker : mediaText().image;
+      image.loading = "lazy";
+      image.src = data.media || "";
+      bubble.appendChild(image);
+    } else {
+      bubble.textContent = data.text || "";
+    }
+    row.appendChild(bubble);
+
+    if (data.edited && !data.deleted) {
+      var edited = doc.createElement("span");
+      edited.className = "msg-edited";
+      edited.textContent = mediaText().edited;
+      row.appendChild(edited);
+    }
+
+    if (data.id) {
+      var actions = doc.createElement("div");
+      actions.className = "msg-actions";
+      if (data.self) {
+        if ((data.type || "text") === "text" && !data.deleted) {
+          actions.appendChild(actionButton("edit", mediaText().edit));
+        }
+        if (!data.deleted) actions.appendChild(actionButton("delete", mediaText().delete));
+      } else {
+        actions.appendChild(actionButton("report", mediaText().report));
+      }
+      if (actions.childNodes.length) row.appendChild(actions);
+    }
 
     var time = doc.createElement("span");
     time.className = "msg-time";
     time.textContent = I18n.formatTime(data.ts ? data.ts * 1000 : Date.now());
-
-    row.appendChild(bubble);
     row.appendChild(time);
     el.messages.appendChild(row);
 
     messageCount += 1;
     if (el.infoMessages) el.infoMessages.textContent = I18n.formatNumber(messageCount);
     scrollToBottom();
+  }
+
+  function mediaText() {
+    var ar = I18n && I18n.getLanguage && I18n.getLanguage() === "ar";
+    return ar ? {
+      edit: "تعديل", delete: "حذف", report: "إبلاغ", image: "صورة",
+      sticker: "ملصق", edited: "معدّلة", deleted: "تم حذف هذه الرسالة",
+      chooseImage: "اختَر صورة", stickerText: "اكتب نصاً للملصق (اختياري)",
+      tooLarge: "حجم الصورة كبير. جرّب صورة أصغر.", failed: "تعذّر إرسال الصورة."
+    } : {
+      edit: "Edit", delete: "Delete", report: "Report", image: "Image",
+      sticker: "Sticker", edited: "edited", deleted: "This message was deleted",
+      chooseImage: "Choose an image", stickerText: "Add optional sticker text",
+      tooLarge: "Image is too large. Try a smaller image.", failed: "Could not send image."
+    };
+  }
+
+  function actionButton(action, label) {
+    var button = doc.createElement("button");
+    button.type = "button";
+    button.className = "msg-action";
+    button.setAttribute("data-msg-action", action);
+    button.textContent = label;
+    return button;
+  }
+
+  function refreshMessageRow(row, payload) {
+    if (!row) return;
+    var bubble = row.querySelector(".msg-bubble");
+    if (!bubble) return;
+    if (payload.deleted) {
+      bubble.textContent = mediaText().deleted;
+      bubble.classList.add("msg-deleted");
+      row.querySelectorAll('[data-msg-action="edit"], [data-msg-action="delete"]').forEach(function (b) { b.remove(); });
+      var actions = row.querySelector(".msg-actions");
+      if (actions && !actions.childNodes.length) actions.remove();
+      return;
+    }
+    bubble.textContent = payload.text || "";
+    var edited = row.querySelector(".msg-edited");
+    if (!edited) {
+      edited = doc.createElement("span");
+      edited.className = "msg-edited";
+      row.insertBefore(edited, row.querySelector(".msg-actions") || row.querySelector(".msg-time"));
+    }
+    edited.textContent = mediaText().edited;
+  }
+
+  function openReportForMessage(messageId, type) {
+    pendingReportTarget = { id: messageId, type: type || "message" };
+    if (el.reportReason) el.reportReason.value = "";
+    if (el.reportDetails) el.reportDetails.value = "";
+    if (el.reportBlock) el.reportBlock.checked = false;
+    UI.openModal("reportModal");
+  }
+
+  var pendingReportTarget = null;
+
+  function addMediaControls() {
+    if (!el.form || $("mediaPicker")) return;
+    var picker = doc.createElement("input");
+    picker.type = "file";
+    picker.id = "mediaPicker";
+    picker.accept = "image/jpeg,image/png,image/webp";
+    picker.hidden = true;
+    picker.setAttribute("aria-label", mediaText().chooseImage);
+
+    var imageButton = doc.createElement("button");
+    imageButton.type = "button";
+    imageButton.className = "btn btn-secondary btn-sm media-pick-btn";
+    imageButton.textContent = mediaText().image;
+    el.mediaImageButton = imageButton;
+    imageButton.addEventListener("click", function () {
+      if (state === "chatting") { mediaMode = "image"; picker.click(); }
+    });
+
+    var stickerButton = doc.createElement("button");
+    stickerButton.type = "button";
+    stickerButton.className = "btn btn-secondary btn-sm media-pick-btn";
+    stickerButton.textContent = mediaText().sticker;
+    el.mediaStickerButton = stickerButton;
+    stickerButton.addEventListener("click", function () {
+      if (state === "chatting") { mediaMode = "sticker"; picker.click(); }
+    });
+
+    picker.addEventListener("change", function () {
+      var file = picker.files && picker.files[0];
+      if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
+        UI.toast(mediaText().tooLarge, "warning");
+        picker.value = "";
+        return;
+      }
+      processMediaFile(file, mediaMode);
+      picker.value = "";
+    });
+
+    el.form.insertBefore(imageButton, el.form.firstChild);
+    el.form.insertBefore(stickerButton, el.input);
+    el.form.appendChild(picker);
+  }
+
+  var mediaMode = "image";
+
+  function processMediaFile(file, type) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        if (!img.width || !img.height || img.width > 8000 || img.height > 8000 || img.width * img.height > 30000000) {
+          UI.toast(mediaText().tooLarge, "warning");
+          return;
+        }
+        var canvas = doc.createElement("canvas");
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        if (type === "sticker") {
+          canvas.width = canvas.height = 512;
+          var side = Math.min(img.width, img.height);
+          var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+          var caption = window.prompt(mediaText().stickerText, "");
+          if (caption) {
+            ctx.fillStyle = "rgba(0,0,0,.68)";
+            ctx.fillRect(0, 410, 512, 102);
+            ctx.fillStyle = "#fff";
+            ctx.textAlign = "center";
+            ctx.font = "bold 30px sans-serif";
+            ctx.fillText(caption.slice(0, 40), 256, 470, 470);
+          }
+        } else {
+          var scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        }
+        var dataUrl = canvas.toDataURL("image/jpeg", type === "sticker" ? 0.84 : 0.78);
+        if (dataUrl.length > 1450000) {
+          UI.toast(mediaText().tooLarge, "warning");
+          return;
+        }
+        if (!socket || !socket.connected || state !== "chatting") return;
+        socket.emit("chat:media", {
+          type: type,
+          media: dataUrl,
+          clientId: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
+        }, function (response) {
+          if (!response || !response.ok) {
+            UI.toast(mediaText().failed, "error");
+            if (response && response.error) showError(response.error, response);
+          }
+        });
+      };
+      img.onerror = function () { UI.toast(mediaText().failed, "error"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function appendSystemNote(key, vars) {
@@ -273,7 +456,7 @@
 
     if (Array.isArray(history) && history.length) {
       history.forEach(function (message) {
-        appendMessage({ text: message.text, ts: message.ts, self: !!message.self });
+        appendMessage(message);
       });
     } else {
       appendSystemNote("chat.system_matched", { number: number });
@@ -333,6 +516,8 @@
       setPeerStatus("chat.status_idle", "", true);
     }
     updateCharCount();
+    if (el.mediaImageButton) el.mediaImageButton.textContent = mediaText().image;
+    if (el.mediaStickerButton) el.mediaStickerButton.textContent = mediaText().sticker;
     if (el.infoMessages) el.infoMessages.textContent = I18n.formatNumber(messageCount);
   }
 
@@ -386,7 +571,12 @@
       no_partner: function () { return t("chat.no_partner"); },
       already_chatting: function () { return t("chat.already_chatting"); },
       invalid_reason: function () { return t("chat.invalid_reason"); },
-      invalid_input: function () { return t("chat.invalid_input"); }
+      invalid_input: function () { return t("chat.invalid_input"); },
+      media_too_large: function () { return mediaText().tooLarge; },
+      invalid_media: function () { return mediaText().failed; },
+      invalid_media_type: function () { return mediaText().failed; },
+      message_not_found: function () { return I18n.getLanguage() === "ar" ? "الرسالة غير موجودة." : "Message not found."; },
+      not_message_owner: function () { return I18n.getLanguage() === "ar" ? "ما تكدر تعدّل رسالة غيرك." : "You cannot change another person's message."; }
     };
     var message = map[code] ? map[code]() : t("chat.server_error");
     UI.toast(message, "error");
@@ -516,12 +706,22 @@
 
     socket.on("chat:message", function (payload) {
       if (!payload || state !== "chatting") return;
-      appendMessage({ text: payload.text, ts: payload.ts, self: !!payload.self });
+      appendMessage(payload);
       if (!payload.self) {
         hideTyping();
         playTone();
-        notify(t("brand.name"), payload.text.slice(0, 120));
+        notify(t("brand.name"), payload.text ? payload.text.slice(0, 120) : (payload.type === "sticker" ? mediaText().sticker : mediaText().image));
       }
+    });
+
+    socket.on("chat:message_updated", function (payload) {
+      if (!payload || !payload.id) return;
+      refreshMessageRow(el.messages.querySelector('[data-msg-id="' + payload.id + '"]'), payload);
+    });
+
+    socket.on("chat:message_deleted", function (payload) {
+      if (!payload || !payload.id) return;
+      refreshMessageRow(el.messages.querySelector('[data-msg-id="' + payload.id + '"]'), { deleted: true });
     });
 
     socket.on("chat:typing", function (payload) {
@@ -559,45 +759,31 @@
 
   /* ------------------------------------------------------------------- Bind */
   function bindEvents() {
-    if (el.attachImageBtn && el.imageInput) {
-      el.attachImageBtn.addEventListener("click", function () {
-        if (state !== "chatting") return;
-        el.imageInput.click();
-      });
-      el.imageInput.addEventListener("change", function () {
-        var file = el.imageInput.files && el.imageInput.files[0];
-        if (!file) return;
-        if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
-          UI.toast(I18n.getLanguage() === "ar" ? "اختر صورة JPG أو PNG أو WEBP أو GIF بحجم أقل من 5MB." : "Choose a JPG, PNG, WEBP or GIF image under 5MB.", "warning");
-          el.imageInput.value = "";
-          return;
+    addMediaControls();
+    if (el.messages) {
+      el.messages.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-msg-action]");
+        if (!button) return;
+        var row = button.closest("[data-msg-id]");
+        if (!row || !socket || !socket.connected) return;
+        var id = row.getAttribute("data-msg-id");
+        var action = button.getAttribute("data-msg-action");
+        if (action === "edit") {
+          var current = row.querySelector(".msg-bubble");
+          var next = window.prompt(I18n.getLanguage() === "ar" ? "عدّل رسالتك" : "Edit your message", current ? current.textContent : "");
+          if (next === null || !next.trim()) return;
+          socket.emit("chat:message:edit", { id: id, text: next }, function (response) {
+            if (!response || !response.ok) UI.toast(I18n.getLanguage() === "ar" ? "تعذّر تعديل الرسالة" : "Could not edit message", "error");
+          });
+        } else if (action === "delete") {
+          if (!window.confirm(I18n.getLanguage() === "ar" ? "تحذف الرسالة؟" : "Delete this message?")) return;
+          socket.emit("chat:message:delete", { id: id }, function (response) {
+            if (!response || !response.ok) UI.toast(I18n.getLanguage() === "ar" ? "تعذّر حذف الرسالة" : "Could not delete message", "error");
+          });
+        } else if (action === "report") {
+          var targetType = row.getAttribute("data-msg-type") || "text";
+          openReportForMessage(id, targetType === "text" ? "message" : targetType);
         }
-        var previewUrl = URL.createObjectURL(file);
-        if (el.imagePreviewImg) el.imagePreviewImg.src = previewUrl;
-        if (el.imagePreviewName) el.imagePreviewName.textContent = file.name;
-        if (el.imagePreview) el.imagePreview.hidden = false;
-        UI.toast(I18n.getLanguage() === "ar" ? "معاينة الصورة جاهزة. إرسال الصور يحتاج تحديث الباك إند." : "Image preview ready. Sending images requires a backend update.", "info", 4000);
-      });
-    }
-    if (el.clearImageBtn) el.clearImageBtn.addEventListener("click", function () {
-      if (el.imagePreviewImg && el.imagePreviewImg.src.indexOf("blob:") === 0) URL.revokeObjectURL(el.imagePreviewImg.src);
-      if (el.imagePreviewImg) el.imagePreviewImg.removeAttribute("src");
-      if (el.imagePreview) el.imagePreview.hidden = true;
-      if (el.imageInput) el.imageInput.value = "";
-    });
-    if (el.stickerToggleBtn && el.stickerPicker) {
-      el.stickerToggleBtn.addEventListener("click", function () {
-        if (state !== "chatting") return;
-        el.stickerPicker.hidden = !el.stickerPicker.hidden;
-      });
-      el.stickerPicker.addEventListener("click", function (event) {
-        var sticker = event.target.closest("[data-sticker]");
-        if (!sticker || !el.input) return;
-        el.input.value += sticker.getAttribute("data-sticker");
-        el.input.dispatchEvent(new Event("input", { bubbles: true }));
-        el.input.focus();
-        el.stickerPicker.hidden = true;
-        UI.toast(I18n.getLanguage() === "ar" ? "هذه رموز تعبيرية مؤقتاً؛ إرسال الملصقات يحتاج تحديث الباك إند." : "These are temporary emoji stickers; sticker delivery needs a backend update.", "info", 4000);
       });
     }
     if (el.findBtn) el.findBtn.addEventListener("click", requestMatch);
@@ -634,6 +820,7 @@
 
     if (el.reportBtn) {
       el.reportBtn.addEventListener("click", function () {
+        pendingReportTarget = null;
         if (el.reportReason) el.reportReason.value = "";
         if (el.reportDetails) el.reportDetails.value = "";
         if (el.reportBlock) el.reportBlock.checked = true;
@@ -657,11 +844,17 @@
         }
         var block = !!(el.reportBlock && el.reportBlock.checked);
         if (el.reportSubmitBtn) el.reportSubmitBtn.disabled = true;
-        socket.emit("chat:report", { reason: reason, details: details, block: block }, function (response) {
+        var reportPayload = { reason: reason, details: details, block: pendingReportTarget ? false : block };
+        if (pendingReportTarget) {
+          reportPayload.targetId = pendingReportTarget.id;
+          reportPayload.targetType = pendingReportTarget.type;
+        }
+        socket.emit("chat:report", reportPayload, function (response) {
           if (el.reportSubmitBtn) el.reportSubmitBtn.disabled = false;
           if (response && response.ok) {
             UI.closeModal(el.reportModal);
-            UI.toast(t(block ? "chat.report_blocked" : "chat.report_success"), "success");
+            pendingReportTarget = null;
+            UI.toast(t("chat.report_success"), "success");
           } else if (response && response.error) {
             showError(response.error, response);
           }
