@@ -1,10 +1,11 @@
+
 {
   "name": "Unknown — Talk to a Stranger",
   "short_name": "Unknown",
   "description": "Private anonymous chat. Meet someone new in real time, in English or Arabic, without an account.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "/Unknown-Chat-/",
+  "start_url": "/Unknown-Chat-/",
+  "scope": "/Unknown-Chat-/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#05060a",
@@ -14,25 +15,25 @@
   "categories": ["social", "communication"],
   "icons": [
     {
-      "src": "/assets/icon-192.png",
+      "src": "/Unknown-Chat-/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/Unknown-Chat-/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-maskable-512.png",
+      "src": "/Unknown-Chat-/assets/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/assets/icon-512.svg",
+      "src": "/Unknown-Chat-/assets/icon-512.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -43,15 +44,27 @@
       "name": "Start chatting",
       "short_name": "Chat",
       "description": "Open the chat and find a stranger",
-      "url": "/chat",
-      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/Unknown-Chat-/chat.html",
+      "icons": [
+        {
+          "src": "/Unknown-Chat-/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Settings",
       "short_name": "Settings",
       "description": "Language, theme, and notification preferences",
-      "url": "/settings",
-      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/Unknown-Chat-/settings.html",
+      "icons": [
+        {
+          "src": "/Unknown-Chat-/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
