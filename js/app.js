@@ -136,7 +136,7 @@
     '  <div class="gate-card glass">',
     '    <div class="gate-brand">',
     '      <span class="brand">',
-    '        <img class="brand-mark" src="Unknown-Chat-/assets/logo-mark.svg" alt="" width="48" height="48">',
+    '        <img class="brand-mark" src="/Unknown-Chat-/assets/logo-mark.svg" alt="" width="48" height="48">',
     '        <span class="brand-copy">',
     '          <span class="brand-name" data-i18n="brand.name">Unknown</span>',
     '          <span class="brand-tagline" data-i18n="brand.tagline">Talk to a stranger</span>',
