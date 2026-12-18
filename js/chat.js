@@ -51,6 +51,15 @@
     el.input = $("messageInput");
     el.sendBtn = $("sendBtn");
     el.charCount = $("charCount");
+    el.attachImageBtn = $("attachImageBtn");
+    el.imageInput = $("imageInput");
+    el.imagePreview = $("imagePreview");
+    el.imagePreviewImg = $("imagePreviewImg");
+    el.imagePreviewName = $("imagePreviewName");
+    el.clearImageBtn = $("clearImageBtn");
+    el.stickerToggleBtn = $("stickerToggleBtn");
+    el.stickerPicker = $("stickerPicker");
+    el.composerFeatureNote = $("composerFeatureNote");
     el.queueText = $("queueText");
     el.infoStatus = $("infoStatus");
     el.infoMessages = $("infoMessages");
@@ -550,6 +559,47 @@
 
   /* ------------------------------------------------------------------- Bind */
   function bindEvents() {
+    if (el.attachImageBtn && el.imageInput) {
+      el.attachImageBtn.addEventListener("click", function () {
+        if (state !== "chatting") return;
+        el.imageInput.click();
+      });
+      el.imageInput.addEventListener("change", function () {
+        var file = el.imageInput.files && el.imageInput.files[0];
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
+          UI.toast(I18n.getLanguage() === "ar" ? "اختر صورة JPG أو PNG أو WEBP أو GIF بحجم أقل من 5MB." : "Choose a JPG, PNG, WEBP or GIF image under 5MB.", "warning");
+          el.imageInput.value = "";
+          return;
+        }
+        var previewUrl = URL.createObjectURL(file);
+        if (el.imagePreviewImg) el.imagePreviewImg.src = previewUrl;
+        if (el.imagePreviewName) el.imagePreviewName.textContent = file.name;
+        if (el.imagePreview) el.imagePreview.hidden = false;
+        UI.toast(I18n.getLanguage() === "ar" ? "معاينة الصورة جاهزة. إرسال الصور يحتاج تحديث الباك إند." : "Image preview ready. Sending images requires a backend update.", "info", 4000);
+      });
+    }
+    if (el.clearImageBtn) el.clearImageBtn.addEventListener("click", function () {
+      if (el.imagePreviewImg && el.imagePreviewImg.src.indexOf("blob:") === 0) URL.revokeObjectURL(el.imagePreviewImg.src);
+      if (el.imagePreviewImg) el.imagePreviewImg.removeAttribute("src");
+      if (el.imagePreview) el.imagePreview.hidden = true;
+      if (el.imageInput) el.imageInput.value = "";
+    });
+    if (el.stickerToggleBtn && el.stickerPicker) {
+      el.stickerToggleBtn.addEventListener("click", function () {
+        if (state !== "chatting") return;
+        el.stickerPicker.hidden = !el.stickerPicker.hidden;
+      });
+      el.stickerPicker.addEventListener("click", function (event) {
+        var sticker = event.target.closest("[data-sticker]");
+        if (!sticker || !el.input) return;
+        el.input.value += sticker.getAttribute("data-sticker");
+        el.input.dispatchEvent(new Event("input", { bubbles: true }));
+        el.input.focus();
+        el.stickerPicker.hidden = true;
+        UI.toast(I18n.getLanguage() === "ar" ? "هذه رموز تعبيرية مؤقتاً؛ إرسال الملصقات يحتاج تحديث الباك إند." : "These are temporary emoji stickers; sticker delivery needs a backend update.", "info", 4000);
+      });
+    }
     if (el.findBtn) el.findBtn.addEventListener("click", requestMatch);
     if (el.findNewBtn) el.findNewBtn.addEventListener("click", requestMatch);
     if (el.cancelSearchBtn) el.cancelSearchBtn.addEventListener("click", cancelSearch);
