@@ -343,9 +343,10 @@
     if (!("serviceWorker" in navigator)) return;
     if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/Unknown-Chat-/sw.js", {
-  scope: "/Unknown-Chat-/"
-}).catch(function () { /* optional */ });
+  navigator.serviceWorker.register("/Unknown-Chat-/sw.js", {
+    scope: "/Unknown-Chat-/"
+  }).catch(function () { /* optional */ });
+});
   }
 
   /* -------------------------------------------------------------------- Init */
