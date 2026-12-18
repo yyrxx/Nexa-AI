@@ -1968,3 +1968,178 @@ html[dir="rtl"] .legal-toc h2 {
   .chat-composer form { gap: 4px; }
   .send-btn span { display: none; }
 }
+
+/* Mobile stability and viewport safety — keeps the desktop layout unchanged. */
+@media (max-width: 720px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .container,
+  .container-narrow {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero,
+  .hero-grid,
+  .hero-copy,
+  .hero-title,
+  .hero-desc,
+  .hero-actions,
+  .hero-trust,
+  .hero-visual {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-title,
+  .hero-desc {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-trust {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    overflow: clip;
+  }
+
+  .hero-glow {
+    max-width: 100%;
+    animation: none;
+  }
+
+  .chat-preview-wrap {
+    width: min(100%, calc(100vw - 40px));
+    animation: none;
+  }
+
+  /* Stop decorative drifting/reveal motion that can feel like page jitter
+     on mobile browsers while preserving the desktop animations. */
+  .orb-1,
+  .orb-2,
+  .orb-3 {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  html.js .reveal,
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .container,
+  .container-narrow {
+    width: calc(100% - 24px);
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 12vw, 2.9rem);
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+  }
+}
+
+
+/* Final mobile layout safeguards. These rules intentionally do not affect
+   desktop/tablet-wide layouts or the existing visual theme. */
+@media (max-width: 720px) {
+  .hero,
+  .hero-grid,
+  .hero-copy,
+  .hero-visual,
+  .chat-preview-wrap,
+  .chat-preview {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 145px;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-visual {
+    overflow: hidden;
+  }
+
+  .chat-preview-wrap {
+    width: 100%;
+    max-width: 100%;
+    animation: none !important;
+  }
+
+  .chat-preview {
+    width: 100%;
+  }
+
+  .hero-glow,
+  .float-card {
+    animation: none !important;
+  }
+
+  .float-card {
+    max-width: calc(100% - 16px);
+  }
+
+  .hero-title,
+  .hero-desc,
+  .section-title,
+  .section-desc {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
