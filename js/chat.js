@@ -9,7 +9,7 @@
   var I18n = window.UnknownI18n;
   var UI = window.UnknownUI;
   var doc = document;
-  var BACKEND_URL = (window.UNKNOWN_BACKEND_URL || "").replace(/\\/$/, "");
+  var BACKEND_URL = (window.UNKNOWN_BACKEND_URL || "").replace(/\/$/, "");
 
   var TOKEN_KEY = "unknown.token";
   var MAX_LENGTH = 1000;
