@@ -109,7 +109,7 @@
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     if (!doc.hidden) return;
     try {
-      new Notification(title, { body: body, icon: "/assets/icon-192.png", tag: "unknown-chat" });
+      new Notification(title, { body: body, icon: "/Unknown-Chat-/assets/icon-192.png", tag: "unknown-chat" });
     } catch (error) {
       /* ignore */
     }
