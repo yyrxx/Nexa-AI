@@ -573,3 +573,42 @@ html.js .reveal.is-visible {
     opacity: 0.6;
   }
 }
+
+
+/* Mobile viewport guard: prevent accidental horizontal overflow and
+   reduce decorative motion on small touch screens only. */
+@media (max-width: 720px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  .site-shell {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .orb-1,
+  .orb-2,
+  .orb-3 {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
