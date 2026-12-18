@@ -7,7 +7,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "unknown-v2";
+var VERSION = "unknown-v3";
 var SHELL_CACHE = VERSION + "-shell";
 var ASSET_CACHE = VERSION + "-assets";
 
