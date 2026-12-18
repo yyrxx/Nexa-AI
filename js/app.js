@@ -9,7 +9,7 @@
   var I18n = window.UnknownI18n;
   var doc = document;
   var root = doc.documentElement;
-  var BACKEND_URL = (window.UNKNOWN_BACKEND_URL || "").replace(/\\/$/, "");
+  var BACKEND_URL = (window.UNKNOWN_BACKEND_URL || "").replace(/\/$/, "");
 
   function $(selector, scope) {
     return (scope || doc).querySelector(selector);
